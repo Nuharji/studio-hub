@@ -21,6 +21,8 @@ Every app works offline, without an account, in German and English — and Studi
 | [Agent Studio](https://github.com/Nuharji/agent-studio) | Build apps with AI: projects with their own rights, tasks, sessions with Claude, build / test commands and git changes *(needs a Claude account)* | [Releases](https://github.com/Nuharji/agent-studio/releases) |
 | [Code Studio](https://github.com/Nuharji/code-studio) | Code editor *(Pre-Alpha, on hold)* | [Releases](https://github.com/Nuharji/code-studio/releases) |
 
+In development (shown in the hub under “In development” until its first release): **Life Studio** — nutrition, training and body with Apple Health.
+
 - UI: `ui/`, app catalog in `ui/app.js` (`CATALOG`)
 - Native backend: `src-tauri/src/main.rs` (library scan, Windows uninstall registry, silent NSIS install/uninstall)
 

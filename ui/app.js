@@ -46,7 +46,11 @@ const CATALOG = {
 };
 /* Apps in development (no GitHub release yet): {name, code, g: [from, to], icon?, en, de}.
    They move into CATALOG once their repository has a release. */
-const SOON = [];
+const SOON = [
+  {name: 'Life Studio', code: 'Lf', g: ['#0B3A1C', '#2FC25B'], gl: ['#22A84A', '#A6EDB8'], icon: true,
+    en: 'Nutrition, training and body in one app: food diary with calories and macros (Open Food Facts, barcodes), gym workouts with sets, rest timer, records and a muscle map, weight — and Apple Health (export and Shortcuts bridge).',
+    de: 'Ernährung, Training und Körper in einer App: Ernährungstagebuch mit Kalorien und Makros (Open Food Facts, Barcodes), Gym-Training mit Sätzen, Pausen-Timer, Rekorden und Muskelkarte, Gewicht — und Apple Health (Export und Kurzbefehl-Brücke).'}
+];
 const SELF = 'Studio Hub';
 
 /* The texts (English / German) live in src-tauri/i18n/*.json and are loaded from Rust at start. */
