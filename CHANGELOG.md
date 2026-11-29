@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.20.0 — 2026-11-30
+- New: **Life Studio** (nutrition, training and body, with Apple Health) in the catalog under “In development”, with its icon.
+- Fixed: with many open tabs the right panel / dock no longer gets pushed out of the window (layouts with the panels beside the work area, e.g. Focus, Proton, Custom).
+
 ## 1.19.0 — 2026-11-17
 - New: theme **Proton** — dark violet-grey with a violet accent, and the app logo in the violet fade of the Proton apps (menu bar, start page, Dock / taskbar).
 - New: layout **Proton** — one calm frame: menu, tool bar, rail and side panels share the frame color without lines, the panels sit on the left, the work area is a rounded sheet inside the frame (in the hub: the app list); roomy, no status bar. Works with every theme.
