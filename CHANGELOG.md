@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.20.1 — 2026-11-30
+- Fixed: **Life Studio** can now be installed — it has its first release (0.1.0) and moved from “In development” into the catalog, with download, install and updates like the other apps.
+
 ## 1.20.0 — 2026-11-30
 - New: **Life Studio** (nutrition, training and body, with Apple Health) in the catalog under “In development”, with its icon.
 - Fixed: with many open tabs the right panel / dock no longer gets pushed out of the window (layouts with the panels beside the work area, e.g. Focus, Proton, Custom).
