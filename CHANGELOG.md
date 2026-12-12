@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.21.0 — 2026-12-12
+- Changed: **Life Studio is no longer listed** — it is now the tab „Leben“ / Life in Plan Studio (same data).
+  An installed Life Studio keeps working, but gets no more updates; remove it in Finder (Applications) or the system settings.
 - New: **Knowunity** theme and layout (in the style of the Knowunity app: dark night blue, lilac accent, pill buttons,
   big rounded cards), also per app under „Design pro App“. The layouts are now really built differently in the apps
   (Modern, CLI, Focus, Mirrored, Proton, Knowunity — menu bar at the bottom, as a sidebar or a pill, tools below the work
