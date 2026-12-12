@@ -20,8 +20,8 @@ const CATALOG = {
     en: 'Presentations with layouts, designs, shapes and tables; present full screen with a presenter view, export to PowerPoint and PDF.',
     de: 'Präsentationen mit Layouts, Designs, Formen und Tabellen; Vollbild mit Referentenansicht, Export als PowerPoint und PDF.'},
   'Plan Studio': {code: 'Pl', g: ['#5A4400', '#E6B800'], gl: ['#E0A800', '#FFE27A'], repo: 'plan-studio',
-    en: 'School planner: timetable, homework, exams, learning, your school files — and Claude for school (study sheets, flashcards, quizzes). With the tab „Life“: nutrition, training and Apple Health (was Life Studio).',
-    de: 'Schulplaner: Stundenplan, Hausaufgaben, Klausuren, Lernen, deine Schuldateien — und Claude für die Schule (Lernzettel, Karteikarten, Quiz). Mit dem Tab „Leben“: Ernährung, Training und Apple Health (früher Life Studio).'},
+    en: 'School planner: timetable, homework, exams, learning, your school files — and Pavi, the AI for school (study sheets, flashcards, quizzes). With the tab „Life“: nutrition, training and Apple Health (was Life Studio).',
+    de: 'Schulplaner: Stundenplan, Hausaufgaben, Klausuren, Lernen, deine Schuldateien — und Pavi, die KI für die Schule (Lernzettel, Karteikarten, Quiz). Mit dem Tab „Leben“: Ernährung, Training und Apple Health (früher Life Studio).'},
   'Viewer Studio': {code: 'Vw', g: ['#3B1D7A', '#8B5CF6'], gl: ['#7C3AED', '#C4B5FD'], repo: 'viewer-studio', stage: 'preAlpha',
     en: 'Look at photos, videos, music and 3D models (STL, OBJ, GLB, 3MF) — with sizes and volume for 3D printing.',
     de: 'Fotos, Videos, Musik und 3D-Modelle (STL, OBJ, GLB, 3MF) ansehen — mit Maßen und Volumen für den 3D-Druck.'},
@@ -38,8 +38,8 @@ const CATALOG = {
     en: 'Pop-up dictionary for translating: a key combination brings it up at the mouse pointer with the copied word already looked up. Latin, Ancient Greek, English, German, French, Spanish, Russian, Italian, Swedish and Japanese, from Wiktionary; works offline for words you looked up.',
     de: 'Pop-up-Wörterbuch zum Übersetzen: eine Tastenkombination holt es an den Mauszeiger, das kopierte Wort ist schon nachgeschlagen. Latein, Altgriechisch, Englisch, Deutsch, Französisch, Spanisch, Russisch, Italienisch, Schwedisch und Japanisch, aus Wiktionary; Nachgeschlagenes auch offline.'},
   'Agent Studio': {code: 'Ag', g: ['#05505E', '#1EC8DD'], gl: ['#0FB5CB', '#9AEFF9'], repo: 'agent-studio',
-    en: 'Build apps with AI: projects with their own rights, tasks, sessions with Claude, build / test commands and git changes. Needs a Claude account.',
-    de: 'Apps mit KI bauen: Projekte mit eigenen Rechten, Aufgaben, Sitzungen mit Claude, Build-/Test-Befehlen und Git-Änderungen. Braucht ein Claude-Konto.'},
+    en: 'Build apps with Pavi (Claude or ChatGPT): projects with their own rights, tasks, sessions with Pavi, build / test commands and git changes. Needs a Claude or ChatGPT account.',
+    de: 'Apps mit Pavi bauen (Claude oder ChatGPT): Projekte mit eigenen Rechten, Aufgaben, Sitzungen mit Pavi, Build-/Test-Befehlen und Git-Änderungen. Braucht ein Claude- oder ChatGPT-Konto.'},
   'Code Studio': {code: 'Cd', g: ['#5A2A05', '#F58A1F'], gl: ['#EE7A12', '#FFC27E'], repo: 'code-studio', stage: 'preAlpha',
     en: 'IDE in the JetBrains style: projects, Search Everywhere, find in files, terminal, local history.',
     de: 'IDE im JetBrains-Stil: Projekte, Überall suchen, In Dateien suchen, Terminal, lokaler Verlauf.'}
@@ -114,9 +114,16 @@ function stateOf(name) {
 }
 
 /* ================= Rendering ================= */
+/* The icon picture: ui/icons/<code>.png — or, in a theme with a mascot (Knowunity), the app's Pavi icon, the same one the
+   app itself shows in the Dock with that theme (applogo.js). */
+function iconSrc(c) {
+  if (window.AppLogo && AppLogo.hasMascot(settings.theme))
+    return AppLogo.mascotUrl(c.code.charAt(0).toUpperCase() + c.code.slice(1).toLowerCase(), settings.theme);
+  return `icons/${c.code.toLowerCase()}.png`;
+}
 /* The app's own icon (ui/icons/<code>.png, the same picture as the installed app); apps without one get a letter tile. */
 function tile(name, c = CATALOG[name] || {code: name.replace(/[^A-Za-z]/g, '').slice(0, 2), g: ['#555', '#888']}) {
-  if (CATALOG[name] || c.icon) return `<img class="tile icon" src="icons/${esc(c.code.toLowerCase())}.png" alt="" draggable="false">`;
+  if (CATALOG[name] || c.icon) return `<img class="tile icon" src="${esc(iconSrc(c))}" alt="" draggable="false">`;
   const code = c.code.charAt(0).toUpperCase() + c.code.slice(1).toLowerCase();
   // Dark themes show the dark fade, light themes the light fade (same as each app's own logo).
   const g = c.gl && ['light', 'github', 'sand', 'rose'].includes(settings.theme) ? c.gl : c.g;
@@ -535,7 +542,7 @@ function shelfScene() {
   const L = R3[lang] || R3.en;
   const dev = name => {
     const st = stateOf(name), inst = installed[name], c = CATALOG[name] || {};
-    return {id: name, label: name.replace(/ Studio$/, ''), icon: `icons/${c.code.toLowerCase()}.png`,
+    return {id: name, label: name.replace(/ Studio$/, ''), icon: c.code ? iconSrc(c) : '',
       sub: st === 'busy' ? (busy[name] && busy[name].text) || '' : inst ? 'v' + inst.version + (st === 'update' ? ' → ' + best(name).version : '') : L.off,
       state: {busy: 'running', update: 'attention', installed: 'on'}[st] || 'off'};
   };

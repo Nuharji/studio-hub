@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+- Knowunity design: **its own app icon with Pavi**, the new mascot of the Studio AI (a round blue glow ball with big eyes,
+  a waving arm and a star on its antenna) on the lilac tile, with the app's letters as a white badge — in the Dock /
+  taskbar; in the window Pavi peeks out of the big logo tile (applogo.js, the same in every app).
+- The AI is called **Pavi** everywhere: "Send to Agent Studio" now asks for a task for Pavi (agentlink.js).
+- With the Knowunity design the app tiles (and the 3D shelf) show each app's Pavi icon; the descriptions of Plan and
+  Agent Studio name Pavi.
+
 ## 1.21.0 — 2026-12-12
 - Changed: **Life Studio is no longer listed** — it is now the tab „Leben“ / Life in Plan Studio (same data).
   An installed Life Studio keeps working, but gets no more updates; remove it in Finder (Applications) or the system settings.
