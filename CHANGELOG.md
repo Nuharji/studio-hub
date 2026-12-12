@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- New: **Knowunity** theme and layout (in the style of the Knowunity app: dark night blue, lilac accent, pill buttons,
+  big rounded cards), also per app under „Design pro App“. The layouts are now really built differently in the apps
+  (Modern, CLI, Focus, Mirrored, Proton, Knowunity — menu bar at the bottom, as a sidebar or a pill, tools below the work
+  area …); „Custom“ has the new options for it, and the previews in the picker show the structure.
+
 ## 1.20.1 — 2026-11-30
 - Fixed: **Life Studio** can now be installed — it has its first release (0.1.0) and moved from “In development” into the catalog, with download, install and updates like the other apps.
 
